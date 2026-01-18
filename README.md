@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Template
 
-## Getting Started
+## Description
 
-First, run the development server:
+This is the default template at the start of the Next.js project.
+
+## Tech Stack
+
+### Versions
+
+- Next.js v16.1.3
+- React v19.2.3
+
+## Architecture
+
+This project adopts a **Hybrid Architecture** that combines **Feature-Sliced Design (FSD)** concepts with the **Container-Presentational** pattern and **Atomic Design** principles. This structure aims to separate business logic from UI rendering while maintaining scalability.
+
+### Directory Structure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+src/
+├── app/            # Next.js App Router (Pages, Layouts)
+├── widgets/        # FSD Layer: Composition of components (Organisms)
+├── containers/     # Logic Layer: Data fetching, State management
+├── components/     # UI Layer: Presentational components (Atoms, Molecules)
+├── hooks/          # Shared React Hooks
+├── utils/          # Helper functions & Utilities
+├── stories/        # Storybook documentation
+└── widgets/        # Independent, self-contained UI blocks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Containers
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The `containers` directory is where the **Separation of Concerns (SoC)** is strictly enforced. Each feature is organized into a dedicated folder containing its logic, API definitions, and view layers.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+#### Directory Structure
 
-## Learn More
+A typical feature directory (e.g., `login`) is organized as follows:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+src/containers/login/
+├── Login.container.tsx          # Logic Aggregator (Entry Point)
+├── hook/
+│   └── useLogin.ts              # Business Logic (Custom Hooks)
+├── api/
+│   └── login.api.ts             # Data Layer (API Definitions)
+└── presenter/
+    ├── module/
+    │   └── Login.presenter.module.tsx      # Composite UI Components
+    └── micro/
+        └── LoginButton.presenter.micro.tsx # Atomic UI Components
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> 💡 For a detailed code example, please refer to the [Container Example Doc](@docs/examples/container.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Components
 
-## Deploy on Vercel
+The `components` directory manages **Global Shared UI Components** (Design System). These components are pure, reusable, and independent of any specific business logic.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+#### Directory Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Every component is self-contained in its own directory, co-locating structure, style, and documentation.
+
+```bash
+src/components/
+├── Button/
+│   ├── Button.component.tsx    # React Component (Pure UI)
+│   ├── Button.module.css       # Scoped Styles (CSS Modules)
+│   └── Button.stories.ts       # Storybook Documentation
+├── Modal/
+│   ├── Modal.component.tsx
+│   ├── Modal.module.css
+│   └── Modal.stories.tsx
+└── index.ts                    # Barrel File (Public Exports)
+```
+
+> 💡 For a detailed code example, please refer to the [Container Example Doc](@docs/examples/component.md).
+
+### Hooks
+
+The `hooks` directory contains **Global Shared Hooks**. These are generic, reusable logic pieces (e.g., UI toggles, window resizing, lifecycle helpers) that are agnostic to specific business features.
+
+#### Directory Structure
+
+```bash
+src/hooks/
+├── useToggle.ts          # Simple State Logic
+├── useMediaQuery.ts      # Browser API Integration
+├── useMounted.ts         # Lifecycle Utility
+├── useScrollPosition.ts  # Scroll Event Tracking
+└── index.ts              # Barrel File (Exports)
+```
+
+> 💡 For a detailed code example, please refer to the [Hook Example Doc](@docs/examples/hooks.md).
